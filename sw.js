@@ -1,4 +1,4 @@
-var V="fpf-1",F=["index.html","common.css","lib.js","qrlib.js","logo.png","icon192.png","app.webmanifest"];
+var V="fpf-2",F=["index.html","common.css","lib.js","qrlib.js","logo.png","icon192.png","linkedin.png","facebook.png","instagram.png","app.webmanifest"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(n){return n===V?0:caches.delete(n)}))}))});
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(function(r){if(r.ok){var c=r.clone();caches.open(V).then(function(x){x.put(e.request,c)})}return r}).catch(function(){return caches.match(e.request,{ignoreSearch:true}).then(function(r){return r||caches.match("index.html")})}))});
